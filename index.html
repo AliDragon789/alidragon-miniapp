@@ -40,9 +40,8 @@
       line-height: 1.6;
     }
 
-    /* Navbar */
     header {
-      background: rgba(10, 15, 24, 0.92);
+      background: rgba(10, 15, 24, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -85,7 +84,6 @@
       font-size: 22px;
       font-weight: 900;
       color: var(--orange);
-      letter-spacing: 0.5px;
     }
 
     .edition-switch {
@@ -131,7 +129,7 @@
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
     }
@@ -142,7 +140,6 @@
       box-shadow: 0 0 12px rgba(255, 107, 0, 0.2);
     }
 
-    /* Main Container */
     main {
       max-width: 1280px;
       margin: auto;
@@ -151,7 +148,7 @@
 
     .view {
       display: none;
-      animation: fadeIn 0.25s ease;
+      animation: fadeIn 0.2s ease;
     }
 
     .view.active {
@@ -163,16 +160,13 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero Section */
     .hero {
-      background: linear-gradient(180deg, rgba(22, 33, 51, 0.85), rgba(17, 25, 39, 0.95));
+      background: linear-gradient(180deg, rgba(22, 33, 51, 0.88), rgba(17, 25, 39, 0.96));
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 40px 24px;
       text-align: center;
       margin-bottom: 28px;
-      position: relative;
-      overflow: hidden;
     }
 
     .hero-badge {
@@ -243,7 +237,6 @@
       filter: brightness(1.08);
     }
 
-    /* Edition Cards */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -278,7 +271,6 @@
       font-size: 13px;
     }
 
-    /* Mods Grid */
     .section-header {
       display: flex;
       justify-content: space-between;
@@ -311,10 +303,11 @@
 
     .mod-thumb {
       width: 100%;
-      height: 170px;
+      height: 175px;
       object-fit: cover;
-      background: #0d1522;
+      background: linear-gradient(135deg, #162133, #0e1624);
       border-bottom: 1px solid var(--border);
+      display: block;
     }
 
     .mod-body {
@@ -375,7 +368,6 @@
     .btn-dc { background: var(--discord); }
     .btn-tg:hover, .btn-dc:hover { filter: brightness(1.1); }
 
-    /* Panel / Forms */
     .panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -434,7 +426,6 @@
       box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
     }
 
-    /* AI Player Status Box */
     .status-box {
       margin-top: 18px;
       background: var(--bg-dark);
@@ -464,7 +455,6 @@
       transition: width 0.4s ease;
     }
 
-    /* Random Mod Big Box */
     .random-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -488,9 +478,9 @@
       object-fit: cover;
       border-radius: 14px;
       border: 1px solid var(--border);
+      display: block;
     }
 
-    /* Empty State */
     .empty-state {
       background: var(--bg-card);
       border: 1px dashed var(--border);
@@ -500,7 +490,6 @@
       color: var(--muted);
     }
 
-    /* Team Channels Bar (Managed by Owner) */
     .team-bar {
       margin-top: 34px;
       background: var(--bg-card);
@@ -543,7 +532,6 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="nav-container">
       <div class="brand" id="brandTrigger" title="AliDragon">
@@ -555,17 +543,17 @@
       </div>
 
       <div class="edition-switch">
-        <button class="edition-btn active" onclick="setEdition('all', this)">الكل</button>
-        <button class="edition-btn" onclick="setEdition('bedrock', this)">📱 الجوال (Bedrock)</button>
-        <button class="edition-btn" onclick="setEdition('java', this)">💻 الجافا (Java)</button>
+        <button type="button" class="edition-btn active" data-ed="all" onclick="setEdition('all', this)">الكل</button>
+        <button type="button" class="edition-btn" data-ed="bedrock" onclick="setEdition('bedrock', this)">📱 الجوال (Bedrock)</button>
+        <button type="button" class="edition-btn" data-ed="java" onclick="setEdition('java', this)">💻 الجافا (Java)</button>
       </div>
 
       <nav class="main-nav">
-        <button class="nav-btn active" data-view="home" onclick="switchView('home')">🏠 الرئيسية</button>
-        <button class="nav-btn" data-view="random" onclick="switchView('random'); pickRandomMod();">🎲 مود عشوائي</button>
-        <button class="nav-btn" data-view="ai" onclick="switchView('ai')">🤖 لاعب AI</button>
-        <button class="nav-btn" data-view="search" onclick="switchView('search')">🔍 بحث المودات</button>
-        <button class="nav-btn" data-view="upload" onclick="switchView('upload')">➕ أضف مودك</button>
+        <button type="button" class="nav-btn active" data-view="home" onclick="switchView('home')">🏠 الرئيسية</button>
+        <button type="button" class="nav-btn" data-view="random" onclick="switchView('random'); pickRandomMod();">🎲 مود عشوائي</button>
+        <button type="button" class="nav-btn" data-view="ai" onclick="switchView('ai')">🤖 لاعب AI</button>
+        <button type="button" class="nav-btn" data-view="search" onclick="switchView('search')">🔍 بحث المودات</button>
+        <button type="button" class="nav-btn" data-view="upload" onclick="switchView('upload')">➕ أضف مودك</button>
       </nav>
     </div>
   </header>
@@ -580,9 +568,9 @@
           ارفع موداتك الخاصة واربطها بقناتك على التليجرام أو سيرفرك على ديسكورد، جرّب المودات العشوائية، وشغّل لاعب الذكاء الاصطناعي (AI Player) داخل سيرفرك للجوال والجافا.
         </p>
         <div class="hero-actions">
-          <button class="btn-orange" onclick="switchView('search')">🔍 ابحث عن مود</button>
-          <button class="btn-cyan" onclick="switchView('random'); pickRandomMod();">🎲 مود عشوائي</button>
-          <button class="nav-btn" style="padding:13px 20px;" onclick="switchView('ai')">🤖 تشغيل AI Player</button>
+          <button type="button" class="btn-orange" onclick="switchView('search')">🔍 ابحث عن مود</button>
+          <button type="button" class="btn-cyan" onclick="switchView('random'); pickRandomMod();">🎲 مود عشوائي</button>
+          <button type="button" class="nav-btn" style="padding:13px 20px;" onclick="switchView('ai')">🤖 تشغيل AI Player</button>
         </div>
       </div>
 
@@ -605,12 +593,11 @@
 
       <div class="section-header">
         <h2>📦 المودات المضافة من المجتمع (<span id="modsCount">0</span>)</h2>
-        <button class="btn-orange" style="padding:8px 16px; font-size:14px;" onclick="switchView('upload')">+ أضف مود جديد</button>
+        <button type="button" class="btn-orange" style="padding:8px 16px; font-size:14px;" onclick="switchView('upload')">+ أضف مود جديد</button>
       </div>
 
       <div id="homeModsGrid" class="mods-grid"></div>
 
-      <!-- قنوات وبوتات التيم (تظهر فقط عندما يضيفها المالك) -->
       <div id="teamSection" class="team-bar" style="display:none;">
         <h3 style="font-size:16px; color:var(--orange);">📢 قنوات وبوتات التيم</h3>
         <div id="teamLinksList" class="team-links"></div>
@@ -625,7 +612,7 @@
             <h2 style="color:var(--orange);">🎲 مود عشوائي تم اختياره لك</h2>
             <p style="color:var(--muted); font-size:13.5px;">يسحب لك مود عشوائي من المودات المضافة في الموقع مع روابط التحميل</p>
           </div>
-          <button class="btn-orange" onclick="pickRandomMod()">🔄 توليد مود عشوائي آخر</button>
+          <button type="button" class="btn-orange" onclick="pickRandomMod()">🔄 توليد مود عشوائي آخر</button>
         </div>
 
         <div id="randomModContainer"></div>
@@ -696,7 +683,7 @@
             <option value="bedrock">📱 الجوال (Bedrock)</option>
             <option value="java">💻 الجافا (Java)</option>
           </select>
-          <button class="btn-orange" onclick="renderSearchResults()">ابحث الآن</button>
+          <button type="button" class="btn-orange" onclick="renderSearchResults()">ابحث الآن</button>
         </div>
       </div>
 
@@ -728,4 +715,7 @@
           <div class="form-grid">
             <div class="field">
               <label>🖼️ اختر صورة للمود من جهازك</label>
-              <input type="file" id="m
+              <input type="file" id="modImageFile" accept="image/*" />
+            </div>
+            <div class="field">
+             
