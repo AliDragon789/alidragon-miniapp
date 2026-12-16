@@ -1,748 +1,731 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة AliDragon العربية</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <title>AliDragon — منصة مودات ماين كرافت للجوال والجافا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0c0607;
-      --surface: #170b0d;
-      --surface-2: #221013;
-      --text: #fff5f5;
-      --muted: #b89498;
-      --accent: #e11d2e;
-      --accent-2: #ff3b4b;
-      --accent-ink: #ffffff;
-      --border: rgba(225, 29, 46, 0.26);
-      --soft-red: rgba(225, 29, 46, 0.14);
-      --danger: #ff4d5a;
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    html[data-theme="light"] {
-      --bg: #fff6f6;
-      --surface: #ffffff;
-      --surface-2: #fdebec;
-      --text: #1c090b;
-      --muted: #6f4c50;
-      --accent: #c81424;
-      --accent-2: #e01e30;
-      --accent-ink: #ffffff;
-      --border: rgba(200, 20, 36, 0.2);
-      --soft-red: rgba(200, 20, 36, 0.09);
-      --danger: #b91c1c;
-      --shadow: 0 10px 24px rgba(185, 28, 28, 0.08);
+      --bg-dark: #0a0f18;
+      --bg-card: #111927;
+      --bg-card-2: #162133;
+      --border: #23324d;
+      --orange: #ff6b00;
+      --orange-glow: rgba(255, 107, 0, 0.35);
+      --cyan: #00c2ff;
+      --telegram: #229ed9;
+      --discord: #5865f2;
+      --green: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
     }
 
     body {
-      margin: 0;
-      padding: 0 0 88px 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 107, 0, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(0, 194, 255, 0.08), transparent 40%);
       color: var(--text);
-      transition: background 0.2s ease, color 0.2s ease;
+      min-height: 100vh;
+      line-height: 1.6;
     }
 
-    .topbar {
+    /* Navbar */
+    header {
+      background: rgba(10, 15, 24, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
+      z-index: 100;
     }
 
-    .topbar-title {
-      font-weight: 800;
-      font-size: 16px;
-      color: var(--accent-2);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 17px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.96);
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 16px 14px;
-    }
-
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .badge-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: var(--accent-2);
-      background: var(--soft-red);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .hero-title {
-      margin: 0 0 8px 0;
-      font-size: 26px;
-      font-weight: 900;
-      line-height: 1.25;
-    }
-
-    .hero-title span {
-      color: var(--accent-2);
-    }
-
-    .hero-desc {
-      margin: 0 0 18px 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    .btn-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 14px 16px;
-      border: none;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: var(--accent-ink);
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-    }
-
-    .btn-secondary {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-sm {
-      padding: 9px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-sm.red {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 12px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--accent-2);
-      margin-bottom: 4px;
-    }
-
-    .stat-label {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .banner-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-right: 4px solid var(--accent-2);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-
-    .banner-box h4 {
-      margin: 0 0 6px 0;
-      font-size: 15px;
-      color: var(--accent-2);
-    }
-
-    .banner-box p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .input-field {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-    }
-
-    .input-field:focus {
-      border-color: var(--accent-2);
-    }
-
-    .chips-wrap {
+    .nav-container {
+      max-width: 1280px;
+      margin: auto;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .chip {
-      padding: 8px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .empty-box {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-      padding: 34px 18px;
-      text-align: center;
-      margin: 14px 0 20px 0;
-    }
-
-    .empty-hex {
-      width: 54px;
-      height: 54px;
-      margin: 0 auto 12px auto;
-      border-radius: 15px;
-      background: var(--soft-red);
-      border: 1px solid var(--border);
-      display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      color: var(--accent-2);
-    }
-
-    .empty-box h3 {
-      margin: 0 0 6px 0;
-      font-size: 17px;
-    }
-
-    .empty-box p {
-      margin: 0 0 14px 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .cards-list {
-      display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
     }
 
-    .item-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px;
-    }
-
-    .item-top {
+    .brand {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 8px;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
     }
 
-    .item-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), #ff3d00);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 0 18px var(--orange-glow);
     }
 
-    .item-cat {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--soft-red);
-      color: var(--accent-2);
-      white-space: nowrap;
+    .brand-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: 0.5px;
     }
 
-    .item-desc {
-      margin: 0 0 10px 0;
-      font-size: 13px;
+    .edition-switch {
+      display: flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .edition-btn {
+      border: none;
+      background: transparent;
       color: var(--muted);
-      line-height: 1.55;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
     }
 
-    .item-meta {
+    .edition-btn.active {
+      background: rgba(255, 107, 0, 0.16);
+      color: var(--orange);
+      border: 1px solid rgba(255, 107, 0, 0.45);
+    }
+
+    nav.main-nav {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .footer-brand {
-      text-align: center;
-      padding: 20px 10px 10px 10px;
-      border-top: 1px solid var(--border);
-      margin-top: 18px;
-    }
-
-    .footer-brand .brand-name {
-      font-weight: 900;
-      font-size: 16px;
-      color: var(--accent-2);
-      margin-bottom: 4px;
-    }
-
-    .footer-brand p {
-      margin: 2px 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 25;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 6px 4px;
     }
 
     .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 6px 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
       border-radius: 10px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .nav-btn.active {
-      color: var(--accent-2);
-      background: var(--soft-red);
+    .nav-btn:hover, .nav-btn.active {
+      border-color: var(--orange);
+      color: var(--orange);
+      box-shadow: 0 0 12px rgba(255, 107, 0, 0.2);
     }
 
-    .nav-btn span.ico {
-      font-size: 17px;
-      line-height: 1;
+    /* Main Container */
+    main {
+      max-width: 1280px;
+      margin: auto;
+      padding: 28px 20px 60px;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, 0.72);
+    .view {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      animation: fadeIn 0.25s ease;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 440px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      position: relative;
-      box-shadow: var(--shadow);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .modal-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      font-weight: 900;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 10px auto;
-    }
-
-    .modal-head {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .modal-head h3 {
-      margin: 0 0 4px 0;
-      font-size: 19px;
-    }
-
-    .modal-head p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--surface-2);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-
-    .auth-tab {
-      padding: 9px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .auth-tab.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .form-group {
-      margin-bottom: 11px;
-    }
-
-    .form-group label {
+    .view.active {
       display: block;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: var(--muted);
     }
 
-    .terms-note {
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(180deg, rgba(22, 33, 51, 0.85), rgba(17, 25, 39, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 24px;
       text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 10px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .user-pill {
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 107, 0, 0.14);
+      border: 1px solid rgba(255, 107, 0, 0.4);
+      color: var(--orange);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 24px;
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, var(--orange), #e05300);
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 22px var(--orange-glow);
+      transition: 0.2s;
+    }
+
+    .btn-orange:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #0284c7, var(--cyan));
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(0, 194, 255, 0.25);
+      transition: 0.2s;
+    }
+
+    .btn-cyan:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    /* Edition Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      cursor: pointer;
+      transition: 0.2s;
       display: flex;
       align-items: center;
       justify-content: space-between;
+    }
+
+    .section-card:hover, .section-card.selected {
+      border-color: var(--orange);
+      box-shadow: 0 0 20px rgba(255, 107, 0, 0.15);
+    }
+
+    .section-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .section-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Mods Grid */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
       gap: 10px;
-      background: var(--surface);
+    }
+
+    .mods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .mod-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.2s;
+    }
+
+    .mod-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-3px);
+    }
+
+    .mod-thumb {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: #0d1522;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mod-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mod-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(255, 107, 0, 0.15);
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    .mod-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .mod-desc {
+      color: var(--muted);
+      font-size: 13.5px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .download-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn-tg, .btn-dc {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      transition: 0.2s;
+    }
+
+    .btn-tg { background: var(--telegram); }
+    .btn-dc { background: var(--discord); }
+    .btn-tg:hover, .btn-dc:hover { filter: brightness(1.1); }
+
+    /* Panel / Forms */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      max-width: 820px;
+      margin: auto;
+    }
+
+    .panel h2 {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      color: var(--orange);
+    }
+
+    .panel p.sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    input, select, textarea {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+    }
+
+    /* AI Player Status Box */
+    .status-box {
+      margin-top: 18px;
+      background: var(--bg-dark);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
+      padding: 16px;
+      display: none;
+    }
+
+    .status-box.show {
+      display: block;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--orange), var(--cyan));
+      transition: width 0.4s ease;
+    }
+
+    /* Random Mod Big Box */
+    .random-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .random-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .random-content img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Team Channels Bar (Managed by Owner) */
+    .team-bar {
+      margin-top: 34px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+    }
+
+    .team-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .team-chip {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .team-chip:hover {
+      border-color: var(--telegram);
+      color: var(--telegram);
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: var(--muted);
       font-size: 13px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-title">
-      <span>🔥</span>
-      <span id="topPageTitle">الرئيسية</span>
-    </div>
-    <div style="display:flex; gap:8px;">
-      <button class="icon-btn" id="themeToggleBtn" title="تغيير المظهر">☀️</button>
-      <button class="icon-btn" id="homeTopBtn" title="الرئيسية">🏠</button>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" id="brandTrigger" title="AliDragon">
+        <div class="brand-logo">🐉</div>
+        <div>
+          <div class="brand-title">AliDragon</div>
+          <div style="font-size:11px; color:var(--muted);">Bedrock & Java Mod Hub</div>
+        </div>
+      </div>
+
+      <div class="edition-switch">
+        <button class="edition-btn active" onclick="setEdition('all', this)">الكل</button>
+        <button class="edition-btn" onclick="setEdition('bedrock', this)">📱 الجوال (Bedrock)</button>
+        <button class="edition-btn" onclick="setEdition('java', this)">💻 الجافا (Java)</button>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">🏠 الرئيسية</button>
+        <button class="nav-btn" data-view="random" onclick="switchView('random'); pickRandomMod();">🎲 مود عشوائي</button>
+        <button class="nav-btn" data-view="ai" onclick="switchView('ai')">🤖 لاعب AI</button>
+        <button class="nav-btn" data-view="search" onclick="switchView('search')">🔍 بحث المودات</button>
+        <button class="nav-btn" data-view="upload" onclick="switchView('upload')">➕ أضف مودك</button>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <!-- الرئيسية -->
-    <section class="page active" id="page-home">
-      <div class="badge-tag">ALIDRAGON • MINECRAFT PLATFORM • V1.0</div>
-      <h1 class="hero-title">منصة <span>AliDragon</span> العربية</h1>
-      <p class="hero-desc">
-        مودات بيدروك وجافا، سيرفرات، إضافات المجتمع، ومشاركات مباشرة — كل شيء في مكان واحد بلمسة حمراء فخمة.
-      </p>
-
-      <div id="userSessionBar"></div>
-
-      <div class="btn-stack">
-        <button class="btn-primary" onclick="goPage('mods')">مودات بيدروك</button>
-        <button class="btn-secondary" onclick="openAddModModal()">+ أضف مودك الآن</button>
-        <button class="btn-secondary" onclick="goPage('servers')">تصفح السيرفرات</button>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-num" id="statModsCount">0</div>
-          <div class="stat-label">المودات</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="statServersCount">0</div>
-          <div class="stat-label">السيرفرات</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="statDownloadsCount">0</div>
-          <div class="stat-label">التحميلات</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="statMembersCount">1</div>
-          <div class="stat-label">الأعضاء</div>
-        </div>
-      </div>
-
-      <div class="banner-box">
-        <h4>🔥 جديد: شارك موداتك مع مجتمع AliDragon</h4>
+  <main>
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-badge">🔥 منصة مجتمعية مفتوحة للجوال والجافا</div>
+        <h1>أهلاً بك في منصة AliDragon لماين كرافت</h1>
         <p>
-          أي لاعب أو صانع إضافات يگدر يضيف موده مباشرة للقائمة مع الاسم والنوع والرابط أو إرساله للبوت.
+          ارفع موداتك الخاصة واربطها بقناتك على التليجرام أو سيرفرك على ديسكورد، جرّب المودات العشوائية، وشغّل لاعب الذكاء الاصطناعي (AI Player) داخل سيرفرك للجوال والجافا.
         </p>
-      </div>
-    </section>
-
-    <!-- المودات -->
-    <section class="page" id="page-mods">
-      <div class="badge-tag">ALIDRAGON • MODS HUB</div>
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
-        <h1 class="hero-title" style="margin:0;">كل <span>المودات</span></h1>
-        <button class="btn-sm red" onclick="openAddModModal()">+ إضافة مود</button>
-      </div>
-      <p class="hero-desc" style="margin-bottom:14px;">تصفح جميع المودات أو أضف مودك الخاص ليظهر بالقائمة.</p>
-
-      <div class="search-row">
-        <input class="input-field" id="modSearchInput" type="text" placeholder="ابحث عن مود..." oninput="renderMods()" />
-        <button class="icon-btn" onclick="renderMods()" title="بحث">🔍</button>
-      </div>
-
-      <div class="chips-wrap" id="modCategoryChips">
-        <button class="chip active" data-cat="الكل" onclick="selectModCat(this)">الكل</button>
-        <button class="chip" data-cat="شخصيات" onclick="selectModCat(this)">شخصيات</button>
-        <button class="chip" data-cat="مباني" onclick="selectModCat(this)">مباني</button>
-        <button class="chip" data-cat="سحر" onclick="selectModCat(this)">سحر</button>
-        <button class="chip" data-cat="تقنية" onclick="selectModCat(this)">تقنية</button>
-        <button class="chip" data-cat="أخرى" onclick="selectModCat(this)">أخرى</button>
-      </div>
-
-      <div id="modsContainer"></div>
-    </section>
-
-    <!-- السيرفرات -->
-    <section class="page" id="page-servers">
-      <div class="badge-tag">ALIDRAGON • SERVERS</div>
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
-        <h1 class="hero-title" style="margin:0;"><span>السيرفرات</span></h1>
-        <button class="btn-sm red" onclick="openAddServerModal()">+ أضف سيرفر</button>
-      </div>
-      <p class="hero-desc" style="margin-bottom:12px;">تصفح أفضل السيرفرات أو أضف سيرفرك الخاص.</p>
-
-      <div class="btn-stack" style="margin-bottom:12px;">
-        <button class="btn-secondary" id="serversAuthBtn" onclick="openAuthModal('login')">سجل دخول</button>
-      </div>
-
-      <div class="search-row">
-        <input class="input-field" id="serverSearchInput" type="text" placeholder="ابحث عن سيرفر..." oninput="renderServers()" />
-        <button class="icon-btn" onclick="renderServers()" title="بحث">🔍</button>
-      </div>
-
-      <div class="chips-wrap" id="serverCategoryChips">
-        <button class="chip active" data-scat="الكل" onclick="selectServerCat(this)">الكل</button>
-        <button class="chip" data-scat="PvP" onclick="selectServerCat(this)">PvP</button>
-        <button class="chip" data-scat="سكاي بلوك" onclick="selectServerCat(this)">سكاي بلوك</button>
-        <button class="chip" data-scat="سرفايفل" onclick="selectServerCat(this)">سرفايفل</button>
-        <button class="chip" data-scat="فاكشنز" onclick="selectServerCat(this)">فاكشنز</button>
-        <button class="chip" data-scat="بريزن" onclick="selectServerCat(this)">بريزن</button>
-        <button class="chip" data-scat="بيدورز" onclick="selectServerCat(this)">بيدورز</button>
-        <button class="chip" data-scat="كريتف" onclick="selectServerCat(this)">كريتف</button>
-        <button class="chip" data-scat="RPG" onclick="selectServerCat(this)">RPG</button>
-        <button class="chip" data-scat="ميني جيمز" onclick="selectServerCat(this)">ميني جيمز</button>
-      </div>
-
-      <div id="serversContainer"></div>
-    </section>
-
-    <!-- المجتمع / الحساب -->
-    <section class="page" id="page-community">
-      <div class="badge-tag">ALIDRAGON • COMMUNITY</div>
-      <h1 class="hero-title">مجتمع <span>AliDragon</span></h1>
-      <p class="hero-desc">إدارة حسابك، إضافة مودات وسيرفرات جديدة، وإرسال طلبات مباشرة للبوت.</p>
-
-      <div id="communityAccountBox" class="banner-box"></div>
-
-      <div class="btn-stack">
-        <button class="btn-primary" onclick="openAddModModal()">+ نشر مود جديد</button>
-        <button class="btn-secondary" onclick="openAddServerModal()">+ نشر سيرفر جديد</button>
-        <button class="btn-secondary" onclick="sendRandomToBot()">🎲 سحب مود عشوائي عبر البوت</button>
-      </div>
-    </section>
-
-    <footer class="footer-brand">
-      <div class="brand-name">AliDragon</div>
-      <p>منصة ماين كرافت العربية</p>
-      <p>© 2026 • الإصدار 1.0 — AliDragon</p>
-    </footer>
-  </main>
-
-  <!-- شريط التنقل السفلي -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-page="home" onclick="goPage('home')">
-      <span class="ico">🏠</span>
-      <span>الرئيسية</span>
-    </button>
-    <button class="nav-btn" data-page="mods" onclick="goPage('mods')">
-      <span class="ico">🧱</span>
-      <span>المودات</span>
-    </button>
-    <button class="nav-btn" data-page="servers" onclick="goPage('servers')">
-      <span class="ico">🖥️</span>
-      <span>السيرفرات</span>
-    </button>
-    <button class="nav-btn" data-page="community" onclick="goPage('community')">
-      <span class="ico">🔥</span>
-      <span>المجتمع</span>
-    </button>
-  </nav>
-
-  <!-- نافذة تسجيل الدخول / حساب جديد -->
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeModal('authModal')">✕</button>
-      <div class="modal-logo">AD</div>
-      <div class="modal-head">
-        <h3 id="authHeading">انضم إلى AliDragon</h3>
-        <p id="authSubheading">أنشئ حسابك أو سجل دخولك</p>
-      </div>
-
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tabRegister" onclick="switchAuthTab('register')">حساب جديد</button>
-        <button class="auth-tab" id="tabLogin" onclick="switchAuthTab('login')">دخول</button>
-      </div>
-
-      <form id="registerForm" onsubmit="handleRegister(event)">
-        <div class="form-group">
-          <label>اسم المستخدم</label>
-          <input class="input-field" id="regUsername" type="text" required placeholder="مثال: AliDragon789" />
+        <div class="hero-actions">
+          <button class="btn-orange" onclick="switchView('search')">🔍 ابحث عن مود</button>
+          <button class="btn-cyan" onclick="switchView('random'); pickRandomMod();">🎲 مود عشوائي</button>
+          <button class="nav-btn" style="padding:13px 20px;" onclick="switchView('ai')">🤖 تشغيل AI Player</button>
         </div>
-        <div class="form-group">
-          <label>البريد الإلكتروني</label>
-          <input class="input-field" id="regEmail" type="email" required placeholder="example@mail.com" />
+      </div>
+
+      <div class="grid-2">
+        <div class="section-card" onclick="filterByCard('bedrock')">
+          <div>
+            <h3>📱 قسم الجوال / Bedrock (MCPE)</h3>
+            <span>مودات، إضافات، شادر، وعوالم الجوال</span>
+          </div>
+          <div style="font-size:26px;">➡️</div>
         </div>
-        <div class="form-group">
-          <label>كلمة المرور (+6)</label>
-          <input class="input-field" id="regPass" type="password" minlength="6" required placeholder="••••••••" />
+        <div class="section-card" onclick="filterByCard('java')">
+          <div>
+            <h3>💻 قسم الكمبيوتر / Java Edition</h3>
+            <span>مودات Forge / Fabric وريسورس باكات الجافا</span>
+          </div>
+          <div style="font-size:26px;">➡️</div>
         </div>
-        <div class="form-group">
-          <label>تأكيد كلمة المرور
+      </div>
+
+      <div class="section-header">
+        <h2>📦 المودات المضافة من المجتمع (<span id="modsCount">0</span>)</h2>
+        <button class="btn-orange" style="padding:8px 16px; font-size:14px;" onclick="switchView('upload')">+ أضف مود جديد</button>
+      </div>
+
+      <div id="homeModsGrid" class="mods-grid"></div>
+
+      <!-- قنوات وبوتات التيم (تظهر فقط عندما يضيفها المالك) -->
+      <div id="teamSection" class="team-bar" style="display:none;">
+        <h3 style="font-size:16px; color:var(--orange);">📢 قنوات وبوتات التيم</h3>
+        <div id="teamLinksList" class="team-links"></div>
+      </div>
+    </section>
+
+    <!-- 2. RANDOM MOD VIEW -->
+    <section id="view-random" class="view">
+      <div class="random-box">
+        <div class="section-header">
+          <div>
+            <h2 style="color:var(--orange);">🎲 مود عشوائي تم اختياره لك</h2>
+            <p style="color:var(--muted); font-size:13.5px;">يسحب لك مود عشوائي من المودات المضافة في الموقع مع روابط التحميل</p>
+          </div>
+          <button class="btn-orange" onclick="pickRandomMod()">🔄 توليد مود عشوائي آخر</button>
+        </div>
+
+        <div id="randomModContainer"></div>
+      </div>
+    </section>
+
+    <!-- 3. AI PLAYER VIEW -->
+    <section id="view-ai" class="view">
+      <div class="panel">
+        <h2>🤖 تفعيل لاعب الذكاء الاصطناعي (AI Player)</h2>
+        <p class="sub">أدخل بيانات سيرفرك لتشغيل البوت الذكي معك في العالم (يدعم الجوال Bedrock والكمبيوتر Java)</p>
+
+        <form id="aiForm" onsubmit="activateAiPlayer(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label>🌐 ضع آيبي السيرفر هنا (Server IP)</label>
+              <input type="text" id="serverIp" placeholder="مثال: play.alidragon.net" required />
+            </div>
+            <div class="field">
+              <label>🔌 ضع بورت السيرفر هنا (Server Port)</label>
+              <input type="number" id="serverPort" placeholder="مثال: 19132 للجوال أو 25565 للجافا" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>🎮 نوع السيرفر</label>
+              <select id="serverEdition">
+                <option value="bedrock">📱 ماين كرافت الجوال (Bedrock / PE)</option>
+                <option value="java">💻 ماين كرافت الجافا (Java Edition)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>🏷️ اسم البوت داخل السيرفر (اختياري)</label>
+              <input type="text" id="botName" placeholder="AliDragon_AI" value="AliDragon_AI" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-orange" style="width:100%;">⚡ تفعيل البوت الآن</button>
+        </form>
+
+        <div id="aiStatusBox" class="status-box">
+          <div id="aiStatusText" style="font-weight:800; color:var(--cyan);">⏳ انتظر البوت يعمل... جاري الاتصال بالسيرفر</div>
+          <div class="progress-bar">
+            <div id="aiProgressFill" class="progress-fill"></div>
+          </div>
+          <div id="aiDetailsText" style="font-size:13px; color:var(--muted); margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEARCH MODS VIEW -->
+    <section id="view-search" class="view">
+      <div class="panel" style="max-width:1100px; margin-bottom:22px;">
+        <h2>🔍 البحث عن المودات</h2>
+        <p class="sub">اكتب اسم المود وسيتم عرض النتائج المطابقة فوراً</p>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input
+            type="text"
+            id="searchInput"
+            style="flex:1; min-width:220px;"
+            placeholder="اكتب اسم المود هنا... مثال: Dragon, Shader, Mutant"
+            oninput="renderSearchResults()"
+          />
+          <select id="searchEditionFilter" onchange="renderSearchResults()">
+            <option value="all">كل الإصدارات (جوال + جافا)</option>
+            <option value="bedrock">📱 الجوال (Bedrock)</option>
+            <option value="java">💻 الجافا (Java)</option>
+          </select>
+          <button class="btn-orange" onclick="renderSearchResults()">ابحث الآن</button>
+        </div>
+      </div>
+
+      <div id="searchResultsGrid" class="mods-grid" style="max-width:1100px; margin:auto;"></div>
+    </section>
+
+    <!-- 5. UPLOAD MOD VIEW -->
+    <section id="view-upload" class="view">
+      <div class="panel">
+        <h2>➕ أضف مودك للموقع</h2>
+        <p class="sub">الموقع مفتوح للجميع — أضف صورة المود ووصفه ورابط التحميل عبر التليجرام أو ديسكورد (إن وجد)</p>
+
+        <form id="uploadForm" onsubmit="handleModUpload(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label>📌 اسم المود *</label>
+              <input type="text" id="modName" placeholder="مثال: Dragon Mounts Addon" required />
+            </div>
+            <div class="field">
+              <label>🎮 القسم *</label>
+              <select id="modEdition" required>
+                <option value="bedrock">📱 ماين كرافت الجوال (Bedrock / PE)</option>
+                <option value="java">💻 ماين كرافت الجافا (Java Edition)</option>
+                <option value="both">🔥 متوافق مع الجوال والجافا</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>🖼️ اختر صورة للمود من جهازك</label>
+              <input type="file" id="m
