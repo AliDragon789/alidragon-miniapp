@@ -28,6 +28,7 @@
       margin: 0;
       padding: 0;
       font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: rgba(255, 107, 0, 0.25);
     }
 
     body {
@@ -41,47 +42,46 @@
     }
 
     header {
-      background: rgba(10, 15, 24, 0.94);
+      background: rgba(10, 15, 24, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 100;
     }
 
     .nav-container {
       max-width: 1280px;
       margin: auto;
-      padding: 12px 20px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       user-select: none;
     }
 
     .brand-logo {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--orange), #ff3d00);
       display: grid;
       place-items: center;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 900;
       box-shadow: 0 0 18px var(--orange-glow);
     }
 
     .brand-title {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       color: var(--orange);
     }
@@ -93,22 +93,22 @@
       border-radius: 10px;
       padding: 4px;
       gap: 4px;
+      flex-wrap: wrap;
     }
 
     .edition-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 7px;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
-      transition: 0.2s;
     }
 
     .edition-btn.active {
-      background: rgba(255, 107, 0, 0.16);
+      background: rgba(255, 107, 0, 0.18);
       color: var(--orange);
       border: 1px solid rgba(255, 107, 0, 0.45);
     }
@@ -117,56 +117,73 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      width: 100%;
     }
 
     .nav-btn {
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .nav-btn:hover, .nav-btn.active {
+    .nav-btn.active {
       border-color: var(--orange);
       color: var(--orange);
-      box-shadow: 0 0 12px rgba(255, 107, 0, 0.2);
+      background: rgba(255, 107, 0, 0.12);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #162133;
+      color: #fff;
+      border: 1px solid var(--orange);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      z-index: 999;
+      opacity: 0;
+      transition: 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     main {
       max-width: 1280px;
       margin: auto;
-      padding: 28px 20px 60px;
+      padding: 22px 16px 60px;
     }
 
     .view {
       display: none;
-      animation: fadeIn 0.2s ease;
     }
 
     .view.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     .hero {
-      background: linear-gradient(180deg, rgba(22, 33, 51, 0.88), rgba(17, 25, 39, 0.96));
+      background: linear-gradient(180deg, rgba(22, 33, 51, 0.9), rgba(17, 25, 39, 0.98));
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 40px 24px;
+      padding: 32px 20px;
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .hero-badge {
@@ -178,11 +195,11 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
-      font-size: clamp(26px, 4vw, 40px);
+      font-size: clamp(24px, 5vw, 38px);
       font-weight: 900;
       margin-bottom: 10px;
     }
@@ -190,79 +207,73 @@
     .hero p {
       color: var(--muted);
       max-width: 720px;
-      margin: 0 auto 24px;
-      font-size: 15px;
+      margin: 0 auto 20px;
+      font-size: 14.5px;
     }
 
     .hero-actions {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
     .btn-orange {
       background: linear-gradient(135deg, var(--orange), #e05300);
       color: #fff;
       border: none;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: 12px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 22px var(--orange-glow);
-      transition: 0.2s;
-    }
-
-    .btn-orange:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
+      box-shadow: 0 6px 20px var(--orange-glow);
+      min-width: 210px;
     }
 
     .btn-cyan {
       background: linear-gradient(135deg, #0284c7, var(--cyan));
       color: #fff;
       border: none;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: 12px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 22px rgba(0, 194, 255, 0.25);
-      transition: 0.2s;
-    }
-
-    .btn-cyan:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
+      min-width: 210px;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      margin-bottom: 30px;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    @media (min-width: 768px) {
+      nav.main-nav { width: auto; }
+      .hero-actions { flex-direction: row; justify-content: center; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
     }
 
     .section-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
+      padding: 18px 20px;
       cursor: pointer;
-      transition: 0.2s;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
-    .section-card:hover, .section-card.selected {
+    .section-card:hover {
       border-color: var(--orange);
-      box-shadow: 0 0 20px rgba(255, 107, 0, 0.15);
     }
 
     .section-card h3 {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
     }
 
@@ -282,8 +293,8 @@
 
     .mods-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
     }
 
     .mod-card {
@@ -293,30 +304,24 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: 0.2s;
-    }
-
-    .mod-card:hover {
-      border-color: var(--orange);
-      transform: translateY(-3px);
     }
 
     .mod-thumb {
       width: 100%;
       height: 175px;
       object-fit: cover;
-      background: linear-gradient(135deg, #162133, #0e1624);
+      background: #162133;
       border-bottom: 1px solid var(--border);
       display: block;
     }
 
     .mod-body {
-      padding: 16px;
+      padding: 15px;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .mod-tag {
@@ -331,18 +336,14 @@
     }
 
     .mod-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .mod-desc {
       color: var(--muted);
       font-size: 13.5px;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
     .download-row {
@@ -361,24 +362,22 @@
       font-size: 13px;
       font-weight: 800;
       color: #fff;
-      transition: 0.2s;
     }
 
     .btn-tg { background: var(--telegram); }
     .btn-dc { background: var(--discord); }
-    .btn-tg:hover, .btn-dc:hover { filter: brightness(1.1); }
 
-    .panel {
+    .panel, .random-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 26px;
-      max-width: 820px;
+      padding: 22px;
+      max-width: 900px;
       margin: auto;
     }
 
-    .panel h2 {
-      font-size: 24px;
+    .panel h2, .random-box h2 {
+      font-size: 22px;
       font-weight: 900;
       margin-bottom: 6px;
       color: var(--orange);
@@ -386,58 +385,53 @@
 
     .panel p.sub {
       color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 20px;
+      font-size: 13.5px;
+      margin-bottom: 18px;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 12px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     label {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: #e2e8f0;
     }
 
     input, select, textarea {
       background: var(--bg-dark);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 10px;
       font-size: 14px;
       outline: none;
-      transition: 0.2s;
     }
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--orange);
-      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
     }
 
     .status-box {
-      margin-top: 18px;
+      margin-top: 16px;
       background: var(--bg-dark);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px;
       display: none;
     }
 
-    .status-box.show {
-      display: block;
-    }
+    .status-box.show { display: block; }
 
     .progress-bar {
       width: 100%;
@@ -455,47 +449,37 @@
       transition: width 0.4s ease;
     }
 
-    .random-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      max-width: 900px;
-      margin: auto;
-    }
-
     .random-content {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
       align-items: center;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .random-content img {
       width: 100%;
-      height: 250px;
+      height: 230px;
       object-fit: cover;
       border-radius: 14px;
       border: 1px solid var(--border);
-      display: block;
     }
 
     .empty-state {
       background: var(--bg-card);
       border: 1px dashed var(--border);
       border-radius: 16px;
-      padding: 40px 20px;
+      padding: 34px 18px;
       text-align: center;
       color: var(--muted);
     }
 
     .team-bar {
-      margin-top: 34px;
+      margin-top: 28px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 22px;
+      padding: 16px 20px;
     }
 
     .team-links {
@@ -512,18 +496,13 @@
       text-decoration: none;
       padding: 8px 14px;
       border-radius: 10px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-    }
-
-    .team-chip:hover {
-      border-color: var(--telegram);
-      color: var(--telegram);
     }
 
     footer {
       text-align: center;
-      padding: 22px;
+      padding: 20px;
       color: var(--muted);
       font-size: 13px;
       border-top: 1px solid var(--border);
@@ -531,6 +510,8 @@
   </style>
 </head>
 <body>
+
+  <div id="toast" class="toast"></div>
 
   <header>
     <div class="nav-container">
@@ -543,23 +524,23 @@
       </div>
 
       <div class="edition-switch">
-        <button type="button" class="edition-btn active" data-ed="all" onclick="setEdition('all', this)">الكل</button>
-        <button type="button" class="edition-btn" data-ed="bedrock" onclick="setEdition('bedrock', this)">📱 الجوال (Bedrock)</button>
-        <button type="button" class="edition-btn" data-ed="java" onclick="setEdition('java', this)">💻 الجافا (Java)</button>
+        <button type="button" class="edition-btn active" data-ed="all">الكل</button>
+        <button type="button" class="edition-btn" data-ed="bedrock">📱 الجوال (Bedrock)</button>
+        <button type="button" class="edition-btn" data-ed="java">💻 الجافا (Java)</button>
       </div>
 
       <nav class="main-nav">
-        <button type="button" class="nav-btn active" data-view="home" onclick="switchView('home')">🏠 الرئيسية</button>
-        <button type="button" class="nav-btn" data-view="random" onclick="switchView('random'); pickRandomMod();">🎲 مود عشوائي</button>
-        <button type="button" class="nav-btn" data-view="ai" onclick="switchView('ai')">🤖 لاعب AI</button>
-        <button type="button" class="nav-btn" data-view="search" onclick="switchView('search')">🔍 بحث المودات</button>
-        <button type="button" class="nav-btn" data-view="upload" onclick="switchView('upload')">➕ أضف مودك</button>
+        <button type="button" class="nav-btn active" data-go="home">🏠 الرئيسية</button>
+        <button type="button" class="nav-btn" data-go="random">🎲 مود عشوائي</button>
+        <button type="button" class="nav-btn" data-go="ai">🤖 لاعب AI</button>
+        <button type="button" class="nav-btn" data-go="search">🔍 بحث المودات</button>
+        <button type="button" class="nav-btn" data-go="upload">➕ أضف مودك</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- 1. HOME VIEW -->
+    <!-- 1. HOME -->
     <section id="view-home" class="view active">
       <div class="hero">
         <div class="hero-badge">🔥 منصة مجتمعية مفتوحة للجوال والجافا</div>
@@ -568,32 +549,32 @@
           ارفع موداتك الخاصة واربطها بقناتك على التليجرام أو سيرفرك على ديسكورد، جرّب المودات العشوائية، وشغّل لاعب الذكاء الاصطناعي (AI Player) داخل سيرفرك للجوال والجافا.
         </p>
         <div class="hero-actions">
-          <button type="button" class="btn-orange" onclick="switchView('search')">🔍 ابحث عن مود</button>
-          <button type="button" class="btn-cyan" onclick="switchView('random'); pickRandomMod();">🎲 مود عشوائي</button>
-          <button type="button" class="nav-btn" style="padding:13px 20px;" onclick="switchView('ai')">🤖 تشغيل AI Player</button>
+          <button type="button" class="btn-orange" data-go="search">🔍 ابحث عن مود</button>
+          <button type="button" class="btn-cyan" data-go="random">🎲 مود عشوائي</button>
+          <button type="button" class="nav-btn" style="padding:12px 20px; min-width:210px; justify-content:center;" data-go="ai">🤖 تشغيل AI Player</button>
         </div>
       </div>
 
       <div class="grid-2">
-        <div class="section-card" onclick="filterByCard('bedrock')">
+        <div class="section-card" data-card-ed="bedrock">
           <div>
             <h3>📱 قسم الجوال / Bedrock (MCPE)</h3>
             <span>مودات، إضافات، شادر، وعوالم الجوال</span>
           </div>
-          <div style="font-size:26px;">➡️</div>
+          <div style="font-size:24px;">➡️</div>
         </div>
-        <div class="section-card" onclick="filterByCard('java')">
+        <div class="section-card" data-card-ed="java">
           <div>
             <h3>💻 قسم الكمبيوتر / Java Edition</h3>
             <span>مودات Forge / Fabric وريسورس باكات الجافا</span>
           </div>
-          <div style="font-size:26px;">➡️</div>
+          <div style="font-size:24px;">➡️</div>
         </div>
       </div>
 
       <div class="section-header">
         <h2>📦 المودات المضافة من المجتمع (<span id="modsCount">0</span>)</h2>
-        <button type="button" class="btn-orange" style="padding:8px 16px; font-size:14px;" onclick="switchView('upload')">+ أضف مود جديد</button>
+        <button type="button" class="btn-orange" style="padding:8px 16px; font-size:13.5px; min-width:auto;" data-go="upload">+ أضف مود جديد</button>
       </div>
 
       <div id="homeModsGrid" class="mods-grid"></div>
@@ -604,28 +585,27 @@
       </div>
     </section>
 
-    <!-- 2. RANDOM MOD VIEW -->
+    <!-- 2. RANDOM MOD -->
     <section id="view-random" class="view">
       <div class="random-box">
         <div class="section-header">
           <div>
-            <h2 style="color:var(--orange);">🎲 مود عشوائي تم اختياره لك</h2>
-            <p style="color:var(--muted); font-size:13.5px;">يسحب لك مود عشوائي من المودات المضافة في الموقع مع روابط التحميل</p>
+            <h2>🎲 مود عشوائي تم اختياره لك</h2>
+            <p style="color:var(--muted); font-size:13px;">يسحب لك مود عشوائي من المودات المضافة في الموقع مع روابط التحميل</p>
           </div>
-          <button type="button" class="btn-orange" onclick="pickRandomMod()">🔄 توليد مود عشوائي آخر</button>
+          <button type="button" class="btn-orange" id="rollRandomBtn" style="min-width:auto;">🔄 توليد مود عشوائي آخر</button>
         </div>
-
         <div id="randomModContainer"></div>
       </div>
     </section>
 
-    <!-- 3. AI PLAYER VIEW -->
+    <!-- 3. AI PLAYER -->
     <section id="view-ai" class="view">
       <div class="panel">
         <h2>🤖 تفعيل لاعب الذكاء الاصطناعي (AI Player)</h2>
         <p class="sub">أدخل بيانات سيرفرك لتشغيل البوت الذكي معك في العالم (يدعم الجوال Bedrock والكمبيوتر Java)</p>
 
-        <form id="aiForm" onsubmit="activateAiPlayer(event)">
+        <form id="aiForm">
           <div class="form-grid">
             <div class="field">
               <label>🌐 ضع آيبي السيرفر هنا (Server IP)</label>
@@ -647,7 +627,7 @@
             </div>
             <div class="field">
               <label>🏷️ اسم البوت داخل السيرفر (اختياري)</label>
-              <input type="text" id="botName" placeholder="AliDragon_AI" value="AliDragon_AI" />
+              <input type="text" id="botName" value="AliDragon_AI" />
             </div>
           </div>
 
@@ -655,7 +635,7 @@
         </form>
 
         <div id="aiStatusBox" class="status-box">
-          <div id="aiStatusText" style="font-weight:800; color:var(--cyan);">⏳ انتظر البوت يعمل... جاري الاتصال بالسيرفر</div>
+          <div id="aiStatusText" style="font-weight:800; color:var(--cyan);">⏳ انتظر البوت يعمل...</div>
           <div class="progress-bar">
             <div id="aiProgressFill" class="progress-fill"></div>
           </div>
@@ -664,39 +644,31 @@
       </div>
     </section>
 
-    <!-- 4. SEARCH MODS VIEW -->
+    <!-- 4. SEARCH -->
     <section id="view-search" class="view">
-      <div class="panel" style="max-width:1100px; margin-bottom:22px;">
+      <div class="panel" style="margin-bottom:20px;">
         <h2>🔍 البحث عن المودات</h2>
         <p class="sub">اكتب اسم المود وسيتم عرض النتائج المطابقة فوراً</p>
-
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <input
-            type="text"
-            id="searchInput"
-            style="flex:1; min-width:220px;"
-            placeholder="اكتب اسم المود هنا... مثال: Dragon, Shader, Mutant"
-            oninput="renderSearchResults()"
-          />
-          <select id="searchEditionFilter" onchange="renderSearchResults()">
+          <input type="text" id="searchInput" style="flex:1; min-width:200px;" placeholder="اكتب اسم المود هنا..." />
+          <select id="searchEditionFilter">
             <option value="all">كل الإصدارات (جوال + جافا)</option>
             <option value="bedrock">📱 الجوال (Bedrock)</option>
             <option value="java">💻 الجافا (Java)</option>
           </select>
-          <button type="button" class="btn-orange" onclick="renderSearchResults()">ابحث الآن</button>
+          <button type="button" class="btn-orange" id="searchSubmitBtn" style="min-width:auto;">ابحث الآن</button>
         </div>
       </div>
-
-      <div id="searchResultsGrid" class="mods-grid" style="max-width:1100px; margin:auto;"></div>
+      <div id="searchResultsGrid" class="mods-grid"></div>
     </section>
 
-    <!-- 5. UPLOAD MOD VIEW -->
+    <!-- 5. UPLOAD -->
     <section id="view-upload" class="view">
       <div class="panel">
         <h2>➕ أضف مودك للموقع</h2>
         <p class="sub">الموقع مفتوح للجميع — أضف صورة المود ووصفه ورابط التحميل عبر التليجرام أو ديسكورد (إن وجد)</p>
 
-        <form id="uploadForm" onsubmit="handleModUpload(event)">
+        <form id="uploadForm">
           <div class="form-grid">
             <div class="field">
               <label>📌 اسم المود *</label>
@@ -718,4 +690,34 @@
               <input type="file" id="modImageFile" accept="image/*" />
             </div>
             <div class="field">
-             
+              <label>🔗 أو ضع رابط صورة مباشرة (اختياري)</label>
+              <input type="url" id="modImageUrl" placeholder="https://example.com/mod.jpg" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>📝 وصف المود ومميزاته *</label>
+            <textarea id="modDesc" rows="4" placeholder="اكتب وصفاً واضحاً للمود..." required></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>✈️ رابط التحميل عبر التليجرام (إن وجد)</label>
+              <input type="url" id="modTelegram" placeholder="https://t.me/..." />
+            </div>
+            <div class="field">
+              <label>💬 رابط التحميل عبر ديسكورد (إن وجد)</label>
+              <input type="url" id="modDiscord" placeholder="https://discord.gg/..." />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-orange" style="width:100%;">🚀 نشر المود في الموقع</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. OWNER -->
+    <section id="view-owner" class="view">
+      <div class="panel">
+        <h2>👑 لوحة تحكم المالك (إدارة قنوات وبوتات التيم)</h2>
+        <p class="sub">أضف قنوات التليجرام أو البوت
